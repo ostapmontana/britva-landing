@@ -198,10 +198,6 @@
       white-space: nowrap;
     }
 
-    .hero-break {
-      display: none;
-    }
-
     .btn {
       display: inline-flex;
       min-height: 58px;
@@ -217,6 +213,13 @@
       text-decoration: none;
       cursor: pointer;
       transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+
+    .hero-cta {
+      min-height: 66px;
+      padding-inline: 46px;
+      font-size: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
     }
 
     .btn-gold {
@@ -354,7 +357,7 @@
 
     .price {
       margin-bottom: 20px;
-      font-size: clamp(36px, 3.6vw, 46px);
+      font-size: clamp(46px, 4.2vw, 58px);
       font-weight: 900;
       letter-spacing: -0.045em;
       line-height: 1.1;
@@ -392,37 +395,31 @@
     }
 
     .master-photo {
-      position: relative;
       overflow: hidden;
       width: 100%;
       margin: 0;
-      aspect-ratio: 4 / 5;
       border-radius: 6px;
-      background-color: var(--navy);
+      background-color: var(--white);
       box-shadow: 16px 16px 0 var(--gold);
     }
 
     .master-photo svg {
       display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
     }
 
     .photo-placeholder-tag {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      padding: 10px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 4px;
-      color: rgba(255, 255, 255, 0.85);
-      background: rgba(26, 43, 74, 0.88);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      margin: 0;
+      padding: 18px 20px;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
       text-align: center;
-      text-transform: uppercase;
     }
 
     .master-info .eyebrow {
@@ -686,8 +683,17 @@
       margin-top: 30px;
     }
 
+    .consent-note {
+      max-width: 470px;
+      margin: 14px auto 0;
+      color: var(--navy-muted);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
     .telegram-note {
-      margin: 18px 0 0;
+      margin: 14px 0 0;
       color: var(--navy-muted);
       font-size: 15px;
       text-align: center;
@@ -771,12 +777,6 @@
     .footer-year {
       margin: 0;
       color: rgba(255, 255, 255, 0.7);
-    }
-
-    @media (min-width: 641px) {
-      .hero-break {
-        display: block;
-      }
     }
 
     @media (max-width: 900px) {
@@ -871,8 +871,8 @@
 
       .hero-cta {
         width: 100%;
-        min-height: 60px;
-        font-size: 19px;
+        min-height: 66px;
+        font-size: 20px;
       }
 
       .service-card {
@@ -889,7 +889,7 @@
 
       .price {
         margin-bottom: 16px;
-        font-size: 42px;
+        font-size: 50px;
       }
 
       .service-description {
@@ -1003,7 +1003,7 @@
         <div class="hero-content">
           <div class="hero-badge">Барбершоп в вашем районе</div>
           <h1 id="hero-title">Бритва</h1>
-          <p class="hero-subtitle">Барбершоп в спальном районе.<br class="hero-break"> <strong>Стрижка от <span class="nowrap">1500 ₽</span>.</strong> Мастер с <span class="nowrap">8-летним</span> опытом.</p>
+          <p class="hero-subtitle"><strong>Стрижка от <span class="nowrap">1500 ₽</span>.</strong> Мастер с <span class="nowrap">8-летним</span> опытом.</p>
           <a class="btn btn-gold hero-cta" href="#booking">Записаться</a>
         </div>
 
@@ -1038,7 +1038,7 @@
             </div>
             <h3>Стрижка</h3>
             <p class="price">1500 ₽</p>
-            <p class="service-description">Форма и укладка под ваш стиль.</p>
+            <p class="service-description">Чистая форма и укладка.</p>
           </article>
 
           <article class="service-card">
@@ -1048,7 +1048,7 @@
             </div>
             <h3>Борода</h3>
             <p class="price">1000 ₽</p>
-            <p class="service-description">Форма, чёткие контуры и уход.</p>
+            <p class="service-description">Форма и чёткие контуры.</p>
           </article>
 
           <article class="service-card featured">
@@ -1058,7 +1058,7 @@
             </div>
             <h3>Комплекс</h3>
             <p class="price">2200 ₽</p>
-            <p class="service-description">Стрижка + борода — экономия 300 ₽.</p>
+            <p class="service-description">Стрижка + борода.</p>
           </article>
         </div>
       </div>
@@ -1073,7 +1073,7 @@
         </div>
 
         <div class="master-grid">
-          <figure class="master-photo" role="img" aria-label="Фото мастера Алексея (placeholder)">
+          <figure class="master-photo">
           <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <pattern id="barber-lines" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
@@ -1097,7 +1097,7 @@
             <path d="M166 330l34 42 36-42 20 170H144l22-170Z" fill="#1a2b4a"/>
             <path d="M184 372h32l8 128h-48l8-128Z" fill="#d4a24e" opacity="0.72"/>
           </svg>
-          <figcaption class="photo-placeholder-tag">Фото мастера</figcaption>
+          <figcaption class="photo-placeholder-tag">Алексей, мастер</figcaption>
         </figure>
 
           <div class="master-info">
@@ -1215,6 +1215,7 @@
           </div>
 
           <button class="btn btn-navy form-submit" type="submit">Записаться</button>
+          <p class="consent-note">Нажимая «Записаться», вы соглашаетесь на обработку персональных данных</p>
           <p class="telegram-note">Или напишите в Telegram: <a href="https://t.me/britva_example" target="_blank" rel="noopener noreferrer">@britva_example</a></p>
           <div class="success-message" id="form-success" role="status" aria-live="polite" tabindex="-1" hidden>Спасибо! Мы свяжемся с вами</div>
         </form>
