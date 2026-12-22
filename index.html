@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Барбершоп «Бритва» в спальном районе. Стрижка от 1500 ₽, борода 1000 ₽, комплекс 2200 ₽. Ежедневно 10:00–21:00, ул. Примерная, 10.">
+  <meta name="theme-color" content="#1a2b4a">
+  <title>Бритва — барбершоп в спальном районе</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --white: #ffffff;
+      --gold: #d4a24e;
+      --navy-soft: rgba(26, 43, 74, 0.06);
+      --navy-muted: rgba(26, 43, 74, 0.72);
+      --border: rgba(26, 43, 74, 0.14);
+      --container: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    blockquote {
+      margin-top: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--navy-muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+      content: "";
+      flex: 0 0 auto;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background-color: var(--navy);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      content: "";
+      mask-image: linear-gradient(to right, transparent 0%, black 45%, black 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: -170px;
+      right: -170px;
+      width: 540px;
+      height: 540px;
+      border: 1px solid rgba(212, 162, 78, 0.24);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 64px rgba(212, 162, 78, 0.04),
+        0 0 0 128px rgba(212, 162, 78, 0.025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      min-height: 680px;
+      padding-top: 76px;
+      padding-bottom: 76px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge::before {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      color: var(--white);
+      font-size: clamp(64px, 10vw, 124px);
+      font-weight: 900;
+      letter-spacing: -0.065em;
+      line-height: 0.9;
+    }
+
+    .hero-subtitle {
+      max-width: 650px;
+      margin-bottom: 36px;
+      color: var(--white);
+      font-size: clamp(20px, 2.25vw, 27px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+    }
+
+    .hero-subtitle strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 58px;
+      padding: 16px 36px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+
+    .btn-gold {
+      color: var(--navy);
+      background-color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background-color: transparent;
+      color: var(--gold);
+    }
+
+    .btn-navy {
+      color: var(--white);
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-navy:hover {
+      color: var(--navy);
+      background-color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero-art {
+      position: relative;
+      display: flex;
+      width: min(100%, 360px);
+      aspect-ratio: 1;
+      margin-inline: auto;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 162, 78, 0.42);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      position: absolute;
+      background: var(--gold);
+      content: "";
+      opacity: 0.7;
+    }
+
+    .hero-art::before {
+      top: 50%;
+      right: -34px;
+      left: -34px;
+      height: 1px;
+    }
+
+    .hero-art::after {
+      top: -34px;
+      bottom: -34px;
+      left: 50%;
+      width: 1px;
+    }
+
+    .hero-art svg {
+      position: relative;
+      z-index: 1;
+      width: 66%;
+      height: 66%;
+    }
+
+    /* Услуги и цены */
+    .services {
+      background: var(--white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 300px;
+      padding: 34px 32px 32px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 6px;
+      background: var(--white);
+      flex-direction: column;
+    }
+
+    .service-card.featured {
+      border-color: var(--navy);
+      border-top-color: var(--gold);
+      color: var(--white);
+      background: var(--navy);
+      box-shadow: 0 18px 40px rgba(26, 43, 74, 0.14);
+    }
+
+    .service-topline {
+      display: flex;
+      margin-bottom: 30px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .service-number {
+      color: rgba(26, 43, 74, 0.46);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .featured .service-number {
+      color: var(--gold);
+    }
+
+    .service-line {
+      width: 48px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .featured .service-line {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .price {
+      margin-bottom: 20px;
+      font-size: clamp(36px, 3.6vw, 46px);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .featured .price {
+      color: var(--gold);
+    }
+
+    .service-description {
+      margin: auto 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--navy-muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .featured .service-description {
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* О мастере */
+    .master {
+      background: var(--navy-soft);
+    }
+
+    .master-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 440px) minmax(0, 1fr);
+      gap: clamp(40px, 7vw, 96px);
+      align-items: center;
+    }
+
+    .master-photo {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin: 0;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      background-color: var(--navy);
+      box-shadow: 16px 16px 0 var(--gold);
+    }
+
+    .master-photo svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-placeholder-tag {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      left: 18px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(26, 43, 74, 0.88);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .master-info .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .master-name {
+      margin-bottom: 26px;
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .experience-box {
+      display: flex;
+      max-width: 430px;
+      margin-bottom: 32px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .experience-label {
+      margin: 0;
+      color: var(--navy-muted);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .experience-value {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .master-quote {
+      position: relative;
+      max-width: 560px;
+      margin-bottom: 0;
+      padding-left: 26px;
+      border-left: 4px solid var(--gold);
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    /* Как добраться */
+    .directions {
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .directions .eyebrow {
+      color: var(--gold);
+    }
+
+    .directions h2 {
+      color: var(--white);
+    }
+
+    .directions-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .address-list {
+      display: flex;
+      margin: 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .address-item {
+      padding: 28px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .address-item:last-child {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .address-item dt {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .address-item dd {
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(23px, 2.6vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .map-placeholder {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      margin: 0;
+      border-radius: 6px;
+      color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .map-placeholder > svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+    }
+
+    .map-caption {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      padding: 16px 18px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 24px rgba(26, 43, 74, 0.12);
+      align-items: center;
+      gap: 14px;
+    }
+
+    .map-caption-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(212, 162, 78, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .map-caption strong,
+    .map-caption small {
+      display: block;
+    }
+
+    .map-caption strong {
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .map-caption small {
+      margin-top: 2px;
+      color: var(--navy-muted);
+      font-size: 12px;
+    }
+
+    /* Форма записи */
+    .booking {
+      background: var(--white);
+      scroll-margin-top: 20px;
+    }
+
+    .booking-wrap {
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    .booking-heading {
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .booking-heading .eyebrow::before {
+      display: none;
+    }
+
+    .booking-lead {
+      max-width: 520px;
+      margin: 16px auto 0;
+      color: var(--navy-muted);
+      font-size: 17px;
+    }
+
+    .booking-form {
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--gold);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 20px 56px rgba(26, 43, 74, 0.08);
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .required-mark {
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      border: 1.5px solid rgba(26, 43, 74, 0.24);
+      border-radius: 4px;
+      color: var(--navy);
+      background-color: var(--white);
+      font-size: 17px;
+      line-height: 1.3;
+      transition: border-color 160ms ease;
+    }
+
+    .field select {
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .field input::placeholder {
+      color: rgba(26, 43, 74, 0.46);
+      opacity: 1;
+    }
+
+    .field input:hover,
+    .field select:hover {
+      border-color: rgba(26, 43, 74, 0.5);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(212, 162, 78, 0.38);
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 30px;
+    }
+
+    .telegram-note {
+      margin: 18px 0 0;
+      color: var(--navy-muted);
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .telegram-note a,
+    .footer a {
+      text-decoration-color: rgba(212, 162, 78, 0.85);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .telegram-note a {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .telegram-note a:hover {
+      text-decoration: none;
+    }
+
+    .success-message {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      color: var(--navy);
+      background: rgba(212, 162, 78, 0.14);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .success-message[hidden] {
+      display: none;
+    }
+
+    /* Футер */
+    .footer {
+      color: var(--white);
+      background: var(--navy);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-inner {
+      display: flex;
+      min-height: 112px;
+      padding-top: 28px;
+      padding-bottom: 28px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 22px 36px;
+    }
+
+    .footer-brand {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+    }
+
+    .footer a {
+      font-weight: 600;
+      text-decoration-color: transparent;
+    }
+
+    .footer a:hover {
+      color: var(--gold);
+      text-decoration-color: var(--gold);
+    }
+
+    .footer-year {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    @media (max-width: 900px) {
+      .section {
+        padding: 76px 0;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-art {
+        display: none;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .service-card {
+        min-height: 0;
+      }
+
+      .master-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 52px;
+      }
+
+      .master-photo {
+        max-width: 420px;
+        margin-inline: auto;
+      }
+
+      .directions-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 16px;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--container));
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+      }
+
+      .hero::before {
+        mask-image: none;
+        opacity: 0.55;
+      }
+
+      .hero::after {
+        width: 360px;
+        height: 360px;
+        top: -150px;
+        right: -210px;
+      }
+
+      .hero-inner {
+        padding-top: 64px;
+        padding-bottom: 64px;
+        gap: 0;
+      }
+
+      .hero-badge {
+        margin-bottom: 24px;
+        font-size: 12px;
+      }
+
+      h1 {
+        margin-bottom: 24px;
+        font-size: clamp(64px, 22vw, 88px);
+      }
+
+      .hero-subtitle {
+        margin-bottom: 32px;
+        font-size: 20px;
+        line-height: 1.45;
+      }
+
+      .hero-cta {
+        width: 100%;
+        min-height: 60px;
+        font-size: 19px;
+      }
+
+      .service-card {
+        padding: 28px 24px 26px;
+      }
+
+      .service-topline {
+        margin-bottom: 20px;
+      }
+
+      .service-card h3 {
+        font-size: 25px;
+      }
+
+      .price {
+        margin-bottom: 16px;
+        font-size: 42px;
+      }
+
+      .service-description {
+        padding-top: 16px;
+      }
+
+      .master-grid {
+        gap: 44px;
+      }
+
+      .master-photo {
+        max-width: calc(100% - 14px);
+        margin-left: 0;
+        box-shadow: 12px 12px 0 var(--gold);
+      }
+
+      .master-name {
+        margin-bottom: 22px;
+        font-size: 48px;
+      }
+
+      .master-quote {
+        padding-left: 20px;
+        font-size: 23px;
+      }
+
+      .address-item {
+        padding: 22px 0;
+      }
+
+      .address-item dd {
+        font-size: 25px;
+      }
+
+      .map-placeholder {
+        min-height: 300px;
+      }
+
+      .map-caption {
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        padding: 14px;
+      }
+
+      .booking-heading {
+        text-align: left;
+      }
+
+      .booking-heading .eyebrow::before {
+        display: block;
+      }
+
+      .booking-lead {
+        margin-right: 0;
+        margin-left: 0;
+      }
+
+      .booking-form {
+        padding: 24px 20px 26px;
+        border-radius: 6px;
+      }
+
+      .fields-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .field input,
+      .field select {
+        min-height: 56px;
+        font-size: 16px;
+      }
+
+      .form-submit {
+        min-height: 60px;
+        margin-top: 26px;
+        font-size: 19px;
+      }
+
+      .telegram-note {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .footer-inner,
+      .footer-links {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 1. Первый экран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">Барбершоп в вашем районе</div>
+          <h1 id="hero-title">Бритва</h1>
+          <p class="hero-subtitle">Барбершоп в спальном районе. <strong>Стрижка от 1500 ₽.</strong> Мастер с 8-летним опытом.</p>
+          <a class="btn btn-gold hero-cta" href="#booking">Записаться</a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="84" stroke="#d4a24e" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.55"/>
+            <g transform="rotate(-38 120 120)">
+              <path d="M46 126h102l40-18v22l-30 22H58c-8 0-12-8-12-16s4-10 0-10Z" fill="#1a2b4a" stroke="#d4a24e" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M62 126h82l36-14-26 26H62" fill="#ffffff" opacity="0.95"/>
+              <path d="M146 116h45a11 11 0 0 1 0 22h-26" stroke="#d4a24e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="52" cy="130" r="5" fill="#d4a24e"/>
+            </g>
+            <path d="M84 184h72" stroke="#d4a24e" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Услуги и цены -->
+    <section class="section services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Прайс</div>
+          <h2 id="services-title">Услуги и цены</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-topline" aria-hidden="true">
+              <span class="service-number">01</span>
+              <span class="service-line"></span>
+            </div>
+            <h3>Стрижка</h3>
+            <p class="price">1500 ₽</p>
+            <p class="service-description">Чистая форма и аккуратная укладка под ваш стиль.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-topline" aria-hidden="true">
+              <span class="service-number">02</span>
+              <span class="service-line"></span>
+            </div>
+            <h3>Борода</h3>
+            <p class="price">1000 ₽</p>
+            <p class="service-description">Оформление формы, чёткие контуры и аккуратный уход.</p>
+          </article>
+
+          <article class="service-card featured">
+            <div class="service-topline" aria-hidden="true">
+              <span class="service-number">03</span>
+              <span class="service-line"></span>
+            </div>
+            <h3>Комплекс</h3>
+            <p class="price">2200 ₽</p>
+            <p class="service-description">Стрижка + борода за один визит — выгоднее на 300 ₽.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. О мастере -->
+    <section class="section master" aria-labelledby="master-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Знакомьтесь</div>
+          <h2 id="master-title">О мастере</h2>
+        </div>
+
+        <div class="master-grid">
+          <figure class="master-photo" role="img" aria-label="Фото мастера Алексея (placeholder)">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="barber-lines" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <rect width="12" height="32" fill="#d4a24e" opacity="0.06"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="500" fill="#1a2b4a"/>
+            <rect width="400" height="500" fill="url(#barber-lines)"/>
+            <circle cx="200" cy="218" r="146" fill="none" stroke="#d4a24e" stroke-width="1.5" opacity="0.28"/>
+            <circle cx="200" cy="218" r="122" fill="#ffffff" opacity="0.04"/>
+            <!-- Силуэт мастера: заглушка под портрет -->
+            <path d="M126 186c0-57 32-92 76-92 47 0 76 35 72 92l-8 58c-7 39-35 68-65 68s-58-29-65-68l-10-58Z" fill="#d4a24e" opacity="0.88"/>
+            <path d="M122 182c-8-60 24-104 80-104 55 0 84 38 76 102-14-24-30-42-55-49-25 18-62 21-101 51Z" fill="#1a2b4a"/>
+            <path d="M135 233c13 56 38 83 67 83 31 0 55-29 65-83-14 14-25 17-33 7-16 12-45 12-61 0-10 9-23 7-38-7Z" fill="#1a2b4a"/>
+            <path d="M80 500v-46c0-72 42-117 88-127l32 45 34-45c47 10 86 55 86 127v46H80Z" fill="#ffffff" opacity="0.12"/>
+            <path d="M166 330l34 42 36-42 20 170H144l22-170Z" fill="#1a2b4a"/>
+            <path d="M184 372h32l8 128h-48l8-128Z" fill="#d4a24e" opacity="0.72"/>
+          </svg>
+          <figcaption class="photo-placeholder-tag">Фото мастера · placeholder</figcaption>
+        </figure>
+
+          <div class="master-info">
+            <p class="master-name">Алексей</p>
+            <div class="experience-box">
+              <p class="experience-label">Опыт</p>
+              <p class="experience-value">8 лет</p>
+            </div>
+            <blockquote class="master-quote">«Стригу так, чтобы держалась форма до следующего визита»</blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Как добраться -->
+    <section class="section directions" aria-labelledby="directions-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Рядом с домом</div>
+          <h2 id="directions-title">Как добраться</h2>
+        </div>
+
+        <div class="directions-grid">
+          <dl class="address-list">
+            <div class="address-item">
+              <dt>Адрес</dt>
+              <dd>ул. Примерная, 10</dd>
+            </div>
+            <div class="address-item">
+              <dt>Часы работы</dt>
+              <dd>Ежедневно 10:00–21:00</dd>
+            </div>
+          </dl>
+
+          <figure class="map-placeholder" role="img" aria-label="Placeholder карты проезда к адресу ул. Примерная, 10">
+            <svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="640" height="380" fill="#ffffff"/>
+              <!-- Кварталы -->
+              <g fill="#1a2b4a" opacity="0.06">
+                <rect x="26" y="26" width="130" height="88" rx="8"/>
+                <rect x="192" y="20" width="150" height="112" rx="8"/>
+                <rect x="386" y="28" width="220" height="70" rx="8"/>
+                <rect x="30" y="152" width="96" height="118" rx="8"/>
+                <rect x="178" y="170" width="128" height="74" rx="8"/>
+                <rect x="386" y="140" width="92" height="126" rx="8"/>
+                <rect x="510" y="138" width="104" height="98" rx="8"/>
+                <rect x="36" y="306" width="196" height="50" rx="8"/>
+                <rect x="272" y="286" width="174" height="70" rx="8"/>
+              </g>
+              <!-- Улицы -->
+              <g fill="none" stroke="#ffffff" stroke-linecap="round">
+                <path d="M-20 132H660" stroke-width="30"/>
+                <path d="M168 -20V400" stroke-width="26"/>
+                <path d="M364 -20V400" stroke-width="32"/>
+                <path d="M490 -20L342 400" stroke-width="20"/>
+                <path d="M-20 288H660" stroke-width="22"/>
+              </g>
+              <g fill="none" stroke="#1a2b4a" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10 12">
+                <path d="M-20 132H660"/>
+                <path d="M364 -20V400"/>
+              </g>
+              <!-- Маршрут и точка -->
+              <path d="M70 342C144 318 142 256 204 244s110 10 138-44c22-42 18-76 34-112" fill="none" stroke="#d4a24e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="70" cy="342" r="8" fill="#1a2b4a"/>
+              <circle cx="376" cy="88" r="34" fill="#d4a24e" opacity="0.2"/>
+              <path d="M376 48c-22 0-38 16-38 37 0 28 38 61 38 61s38-33 38-61c0-21-16-37-38-37Z" fill="#d4a24e" stroke="#1a2b4a" stroke-width="4"/>
+              <circle cx="376" cy="85" r="11" fill="#1a2b4a"/>
+            </svg>
+            <figcaption class="map-caption">
+              <span class="map-caption-mark" aria-hidden="true"></span>
+              <div>
+                <strong>ул. Примерная, 10</strong>
+                <small>Placeholder для карты</small>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Форма записи -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="container booking-wrap">
+        <div class="booking-heading">
+          <div class="eyebrow">Запись в «Бритву»</div>
+          <h2 id="booking-title">Записаться</h2>
+          <p class="booking-lead">Оставьте контакты и пожелания по времени — мы свяжемся с вами.</p>
+        </div>
+
+        <form class="booking-form" id="booking-form">
+          <div class="fields-grid">
+            <div class="field">
+              <label for="name">Имя <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Телефон <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+            </div>
+
+            <div class="field">
+              <label for="service">Услуга</label>
+              <select id="service" name="service">
+                <option value="стрижка">Стрижка</option>
+                <option value="борода">Борода</option>
+                <option value="комплекс">Комплекс</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="preferred-time">Удобное время</label>
+              <input id="preferred-time" name="preferred-time" type="text" placeholder="Например, сегодня после 18:00">
+            </div>
+          </div>
+
+          <button class="btn btn-navy form-submit" type="submit">Записаться</button>
+          <p class="telegram-note">Или напишите в Telegram: <a href="https://t.me/britva_example" target="_blank" rel="noopener noreferrer">@britva_example</a></p>
+          <div class="success-message" id="form-success" role="status" aria-live="polite" tabindex="-1" hidden>Спасибо! Мы свяжемся с вами</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Футер -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Бритва</p>
+      <div class="footer-links">
+        <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <a href="https://t.me/britva_example" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+      <p class="footer-year">2025</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bookingLink = document.querySelector('.hero-cta');
+      var bookingSection = document.getElementById('booking');
+      var bookingForm = document.getElementById('booking-form');
+      var successMessage = document.getElementById('form-success');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      bookingLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        bookingSection.scrollIntoView({
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#booking');
+        }
+      });
+
+      bookingForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        successMessage.hidden = false;
+        successMessage.focus({ preventScroll: true });
+        successMessage.scrollIntoView({
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+          block: 'nearest'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
