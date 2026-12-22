@@ -66,6 +66,39 @@
       margin-inline: auto;
     }
 
+    .topbar {
+      color: rgba(255, 255, 255, 0.88);
+      background: var(--navy);
+      border-bottom: 1px solid rgba(212, 162, 78, 0.24);
+    }
+
+    .topbar-inner {
+      padding-top: 11px;
+      padding-bottom: 11px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .topbar-text {
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .topbar-phone {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .topbar-phone:hover {
+      color: var(--gold);
+    }
+
+    .topbar-sep {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     .section {
       padding: 96px 0;
     }
@@ -473,6 +506,59 @@
       line-height: 1.35;
     }
 
+    /* Отзывы */
+    .reviews {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      display: flex;
+      min-width: 0;
+      padding: 34px 32px 32px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 6px;
+      background: var(--white);
+      box-shadow: 0 14px 32px rgba(26, 43, 74, 0.06);
+      flex-direction: column;
+    }
+
+    .review-card-top {
+      display: flex;
+      margin-bottom: 26px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .review-number {
+      color: rgba(26, 43, 74, 0.46);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .review-line {
+      width: 48px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .review-text {
+      margin: 0;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.5;
+    }
+
     /* Как добраться */
     .directions {
       color: var(--white);
@@ -683,6 +769,44 @@
       margin-top: 30px;
     }
 
+    .consent-check {
+      display: flex;
+      margin-top: 26px;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .consent-check input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--navy);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .consent-check + .form-submit {
+      margin-top: 20px;
+    }
+
+    .btn:disabled,
+    .btn:disabled:hover {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-navy:disabled:hover {
+      color: var(--white);
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
     .consent-note {
       max-width: 470px;
       margin: 14px auto 0;
@@ -793,7 +917,8 @@
         display: none;
       }
 
-      .services-grid {
+      .services-grid,
+      .reviews-grid {
         grid-template-columns: 1fr;
         gap: 18px;
       }
@@ -821,6 +946,12 @@
     @media (max-width: 640px) {
       body {
         font-size: 16px;
+      }
+
+      .topbar-inner {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        font-size: 13px;
       }
 
       .container {
@@ -875,12 +1006,18 @@
         font-size: 20px;
       }
 
-      .service-card {
+      .service-card,
+      .review-card {
         padding: 28px 24px 26px;
       }
 
-      .service-topline {
+      .service-topline,
+      .review-card-top {
         margin-bottom: 20px;
+      }
+
+      .review-text {
+        font-size: 19px;
       }
 
       .service-card h3 {
@@ -996,6 +1133,12 @@
   </style>
 </head>
 <body>
+  <header class="topbar" aria-label="Телефон и часы работы">
+    <div class="container topbar-inner">
+      <p class="topbar-text"><a class="topbar-phone" href="tel:+79000000000">+7 (900) 000-00-00</a><span class="topbar-sep"> · </span>Ежедневно 10:00–21:00</p>
+    </div>
+  </header>
+
   <main>
     <!-- 1. Первый экран -->
     <section class="hero" aria-labelledby="hero-title">
@@ -1112,6 +1255,42 @@
       </div>
     </section>
 
+    <!-- Отзывы -->
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Мнения гостей</div>
+          <h2 id="reviews-title">Отзывы</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card-top" aria-hidden="true">
+              <span class="review-number">01</span>
+              <span class="review-line"></span>
+            </div>
+            <blockquote class="review-text">Записался через сайт за минуту. Пришёл — всё как обещали.</blockquote>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card-top" aria-hidden="true">
+              <span class="review-number">02</span>
+              <span class="review-line"></span>
+            </div>
+            <blockquote class="review-text">Мастер объяснил, что подойдёт, и сделал лучше, чем я ожидал.</blockquote>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card-top" aria-hidden="true">
+              <span class="review-number">03</span>
+              <span class="review-line"></span>
+            </div>
+            <blockquote class="review-text">Наконец-то барбершоп, где не надо звонить.</blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. Как добраться -->
     <section class="section directions" aria-labelledby="directions-title">
       <div class="container">
@@ -1214,7 +1393,12 @@
             </div>
           </div>
 
-          <button class="btn btn-navy form-submit" type="submit">Записаться</button>
+          <label class="consent-check" for="consent">
+            <input type="checkbox" id="consent" name="consent" value="yes" required>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+
+          <button class="btn btn-navy form-submit" type="submit" disabled>Записаться</button>
           <p class="consent-note">Нажимая «Записаться», вы соглашаетесь на обработку персональных данных</p>
           <p class="telegram-note">Или напишите в Telegram: <a href="https://t.me/britva_example" target="_blank" rel="noopener noreferrer">@britva_example</a></p>
           <div class="success-message" id="form-success" role="status" aria-live="polite" tabindex="-1" hidden>Спасибо! Мы свяжемся с вами</div>
@@ -1240,8 +1424,17 @@
       var bookingLink = document.querySelector('.hero-cta');
       var bookingSection = document.getElementById('booking');
       var bookingForm = document.getElementById('booking-form');
+      var consentCheckbox = document.getElementById('consent');
+      var submitButton = bookingForm.querySelector('.form-submit');
       var successMessage = document.getElementById('form-success');
       var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function updateSubmitState() {
+        submitButton.disabled = !consentCheckbox.checked;
+      }
+
+      consentCheckbox.addEventListener('change', updateSubmitState);
+      updateSubmitState();
 
       bookingLink.addEventListener('click', function (event) {
         event.preventDefault();
@@ -1256,6 +1449,11 @@
 
       bookingForm.addEventListener('submit', function (event) {
         event.preventDefault();
+        updateSubmitState();
+        if (!consentCheckbox.checked) {
+          consentCheckbox.focus();
+          return;
+        }
         successMessage.hidden = false;
         successMessage.focus({ preventScroll: true });
         successMessage.scrollIntoView({
