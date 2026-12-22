@@ -66,6 +66,39 @@
       margin-inline: auto;
     }
 
+    .topbar {
+      color: rgba(255, 255, 255, 0.88);
+      background: var(--navy);
+      border-bottom: 1px solid rgba(212, 162, 78, 0.24);
+    }
+
+    .topbar-inner {
+      padding-top: 11px;
+      padding-bottom: 11px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .topbar-text {
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .topbar-phone {
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .topbar-phone:hover {
+      color: var(--gold);
+    }
+
+    .topbar-sep {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     .section {
       padding: 96px 0;
     }
@@ -194,6 +227,10 @@
       font-weight: 700;
     }
 
+    .nowrap {
+      white-space: nowrap;
+    }
+
     .btn {
       display: inline-flex;
       min-height: 58px;
@@ -209,6 +246,13 @@
       text-decoration: none;
       cursor: pointer;
       transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+    }
+
+    .hero-cta {
+      min-height: 66px;
+      padding-inline: 46px;
+      font-size: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
     }
 
     .btn-gold {
@@ -346,7 +390,7 @@
 
     .price {
       margin-bottom: 20px;
-      font-size: clamp(36px, 3.6vw, 46px);
+      font-size: clamp(46px, 4.2vw, 58px);
       font-weight: 900;
       letter-spacing: -0.045em;
       line-height: 1.1;
@@ -384,37 +428,31 @@
     }
 
     .master-photo {
-      position: relative;
       overflow: hidden;
       width: 100%;
       margin: 0;
-      aspect-ratio: 4 / 5;
       border-radius: 6px;
-      background-color: var(--navy);
+      background-color: var(--white);
       box-shadow: 16px 16px 0 var(--gold);
     }
 
     .master-photo svg {
       display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
     }
 
     .photo-placeholder-tag {
-      position: absolute;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      padding: 10px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 4px;
-      color: rgba(255, 255, 255, 0.85);
-      background: rgba(26, 43, 74, 0.88);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      margin: 0;
+      padding: 18px 20px;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
       text-align: center;
-      text-transform: uppercase;
     }
 
     .master-info .eyebrow {
@@ -466,6 +504,59 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.35;
+    }
+
+    /* Отзывы */
+    .reviews {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      display: flex;
+      min-width: 0;
+      padding: 34px 32px 32px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 6px;
+      background: var(--white);
+      box-shadow: 0 14px 32px rgba(26, 43, 74, 0.06);
+      flex-direction: column;
+    }
+
+    .review-card-top {
+      display: flex;
+      margin-bottom: 26px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .review-number {
+      color: rgba(26, 43, 74, 0.46);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .review-line {
+      width: 48px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .review-text {
+      margin: 0;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.5;
     }
 
     /* Как добраться */
@@ -678,8 +769,55 @@
       margin-top: 30px;
     }
 
+    .consent-check {
+      display: flex;
+      margin-top: 26px;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .consent-check input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--navy);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .consent-check + .form-submit {
+      margin-top: 20px;
+    }
+
+    .btn:disabled,
+    .btn:disabled:hover {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-navy:disabled:hover {
+      color: var(--white);
+      background-color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .consent-note {
+      max-width: 470px;
+      margin: 14px auto 0;
+      color: var(--navy-muted);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
     .telegram-note {
-      margin: 18px 0 0;
+      margin: 14px 0 0;
       color: var(--navy-muted);
       font-size: 15px;
       text-align: center;
@@ -765,6 +903,239 @@
       color: rgba(255, 255, 255, 0.7);
     }
 
+    /* Чат-бот */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .chat-toggle {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      width: 60px;
+      height: 60px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      background: var(--gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(26, 43, 74, 0.2);
+      cursor: pointer;
+      transition: box-shadow 160ms ease;
+    }
+
+    .chat-toggle:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 0 5px rgba(212, 162, 78, 0.22);
+    }
+
+    .chat-toggle svg {
+      display: block;
+      width: 30px;
+      height: 30px;
+    }
+
+    .chat-window {
+      position: fixed;
+      right: 24px;
+      bottom: 100px;
+      z-index: 1001;
+      display: flex;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      height: 470px;
+      max-height: calc(100vh - 124px);
+      max-height: calc(100dvh - 124px);
+      overflow: hidden;
+      border: 1px solid rgba(26, 43, 74, 0.16);
+      border-radius: 12px;
+      color: var(--navy);
+      background: var(--white);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.26), 0 4px 14px rgba(26, 43, 74, 0.16);
+      flex-direction: column;
+    }
+
+    .chat-window[hidden],
+    .chat-intro[hidden] {
+      display: none;
+    }
+
+    .chat-window:focus {
+      outline: none;
+    }
+
+    .chat-header {
+      display: flex;
+      min-height: 58px;
+      padding: 12px 14px 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--white);
+      background: var(--navy);
+      flex: 0 0 auto;
+    }
+
+    .chat-title {
+      margin: 0;
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .chat-close {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      background: transparent;
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .chat-close:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .chat-messages {
+      display: flex;
+      min-height: 0;
+      padding: 16px;
+      overflow-y: auto;
+      background: var(--navy-soft);
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 10px;
+      overscroll-behavior: contain;
+    }
+
+    .chat-intro {
+      margin: auto;
+      color: var(--navy-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .chat-message {
+      max-width: 90%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+
+    .chat-message.user-message {
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .chat-message.bot-message {
+      align-self: flex-start;
+      border: 1px solid rgba(26, 43, 74, 0.12);
+      border-bottom-left-radius: 3px;
+      color: var(--navy);
+      background: var(--white);
+    }
+
+    .chat-quick {
+      display: flex;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      flex: 0 0 auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-suggestion {
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 11px;
+      border: 1px solid rgba(212, 162, 78, 0.65);
+      border-radius: 16px;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .chat-suggestion:hover {
+      background: rgba(212, 162, 78, 0.14);
+    }
+
+    .chat-form {
+      display: flex;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      flex: 0 0 auto;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid rgba(26, 43, 74, 0.24);
+      border-radius: 4px;
+      color: var(--navy);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.3;
+      flex: 1 1 auto;
+    }
+
+    .chat-form input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(212, 162, 78, 0.35);
+    }
+
+    .chat-send {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--navy);
+      background: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .chat-send:hover {
+      background: rgba(212, 162, 78, 0.84);
+    }
+
     @media (max-width: 900px) {
       .section {
         padding: 76px 0;
@@ -779,7 +1150,8 @@
         display: none;
       }
 
-      .services-grid {
+      .services-grid,
+      .reviews-grid {
         grid-template-columns: 1fr;
         gap: 18px;
       }
@@ -798,7 +1170,8 @@
         margin-inline: auto;
       }
 
-      .directions-grid {
+      .directions-grid,
+      .fields-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -806,6 +1179,12 @@
     @media (max-width: 640px) {
       body {
         font-size: 16px;
+      }
+
+      .topbar-inner {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        font-size: 13px;
       }
 
       .container {
@@ -856,16 +1235,22 @@
 
       .hero-cta {
         width: 100%;
-        min-height: 60px;
-        font-size: 19px;
+        min-height: 66px;
+        font-size: 20px;
       }
 
-      .service-card {
+      .service-card,
+      .review-card {
         padding: 28px 24px 26px;
       }
 
-      .service-topline {
+      .service-topline,
+      .review-card-top {
         margin-bottom: 20px;
+      }
+
+      .review-text {
+        font-size: 19px;
       }
 
       .service-card h3 {
@@ -874,7 +1259,7 @@
 
       .price {
         margin-bottom: 16px;
-        font-size: 42px;
+        font-size: 50px;
       }
 
       .service-description {
@@ -939,7 +1324,6 @@
       }
 
       .fields-grid {
-        grid-template-columns: 1fr;
         gap: 20px;
       }
 
@@ -968,6 +1352,28 @@
       }
     }
 
+    @media (max-width: 640px) {
+      .chat-toggle {
+        right: 16px;
+        bottom: 16px;
+        width: 60px;
+        height: 60px;
+      }
+
+      .chat-window {
+        right: 16px;
+        bottom: 94px;
+        width: 360px;
+        max-width: calc(100vw - 32px);
+      }
+    }
+
+    @media (max-height: 560px) {
+      .chat-quick {
+        display: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -982,6 +1388,12 @@
   </style>
 </head>
 <body>
+  <header class="topbar" aria-label="Телефон и часы работы">
+    <div class="container topbar-inner">
+      <p class="topbar-text"><a class="topbar-phone" href="tel:+79000000000">+7 (900) 000-00-00</a><span class="topbar-sep"> · </span>Ежедневно 10:00–21:00</p>
+    </div>
+  </header>
+
   <main>
     <!-- 1. Первый экран -->
     <section class="hero" aria-labelledby="hero-title">
@@ -989,7 +1401,7 @@
         <div class="hero-content">
           <div class="hero-badge">Барбершоп в вашем районе</div>
           <h1 id="hero-title">Бритва</h1>
-          <p class="hero-subtitle">Барбершоп в спальном районе. <strong>Стрижка от 1500 ₽.</strong> Мастер с 8-летним опытом.</p>
+          <p class="hero-subtitle"><strong>Стрижка от <span class="nowrap">1500 ₽</span>.</strong> Мастер с <span class="nowrap">8-летним</span> опытом.</p>
           <a class="btn btn-gold hero-cta" href="#booking">Записаться</a>
         </div>
 
@@ -1024,7 +1436,7 @@
             </div>
             <h3>Стрижка</h3>
             <p class="price">1500 ₽</p>
-            <p class="service-description">Чистая форма и аккуратная укладка под ваш стиль.</p>
+            <p class="service-description">Чистая форма и укладка.</p>
           </article>
 
           <article class="service-card">
@@ -1034,7 +1446,7 @@
             </div>
             <h3>Борода</h3>
             <p class="price">1000 ₽</p>
-            <p class="service-description">Оформление формы, чёткие контуры и аккуратный уход.</p>
+            <p class="service-description">Форма и чёткие контуры.</p>
           </article>
 
           <article class="service-card featured">
@@ -1044,7 +1456,7 @@
             </div>
             <h3>Комплекс</h3>
             <p class="price">2200 ₽</p>
-            <p class="service-description">Стрижка + борода за один визит — выгоднее на 300 ₽.</p>
+            <p class="service-description">Стрижка + борода.</p>
           </article>
         </div>
       </div>
@@ -1059,7 +1471,7 @@
         </div>
 
         <div class="master-grid">
-          <figure class="master-photo" role="img" aria-label="Фото мастера Алексея (placeholder)">
+          <figure class="master-photo">
           <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <pattern id="barber-lines" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
@@ -1071,14 +1483,19 @@
             <circle cx="200" cy="218" r="146" fill="none" stroke="#d4a24e" stroke-width="1.5" opacity="0.28"/>
             <circle cx="200" cy="218" r="122" fill="#ffffff" opacity="0.04"/>
             <!-- Силуэт мастера: заглушка под портрет -->
-            <path d="M126 186c0-57 32-92 76-92 47 0 76 35 72 92l-8 58c-7 39-35 68-65 68s-58-29-65-68l-10-58Z" fill="#d4a24e" opacity="0.88"/>
-            <path d="M122 182c-8-60 24-104 80-104 55 0 84 38 76 102-14-24-30-42-55-49-25 18-62 21-101 51Z" fill="#1a2b4a"/>
-            <path d="M135 233c13 56 38 83 67 83 31 0 55-29 65-83-14 14-25 17-33 7-16 12-45 12-61 0-10 9-23 7-38-7Z" fill="#1a2b4a"/>
+            <path d="M174 300h52v66c0 24-52 24-52 0v-66Z" fill="#d4a24e" opacity="0.48"/>
+            <ellipse cx="132" cy="218" rx="14" ry="21" fill="#d4a24e" opacity="0.48"/>
+            <ellipse cx="268" cy="218" rx="14" ry="21" fill="#d4a24e" opacity="0.48"/>
+            <path d="M134 182c0-48 28-76 66-76s66 28 66 76v48c0 52-28 92-66 92s-66-40-66-92v-48Z" fill="#d4a24e" opacity="0.55"/>
+            <path d="M130 184c-7-64 24-104 72-104 50 0 79 38 70 104-16-23-37-38-66-38-26 0-50 13-76 38Z" fill="#1a2b4a" stroke="#d4a24e" stroke-width="2"/>
+            <path d="M135 228c6 54 32 92 65 92s59-38 65-92c-12 18-24 25-36 21-13 11-45 11-58 0-12 4-24-3-36-21Z" fill="#1a2b4a"/>
+            <path d="M164 207h18m36 0h18" stroke="#1a2b4a" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+            <path d="M184 273h32" stroke="#d4a24e" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
             <path d="M80 500v-46c0-72 42-117 88-127l32 45 34-45c47 10 86 55 86 127v46H80Z" fill="#ffffff" opacity="0.12"/>
             <path d="M166 330l34 42 36-42 20 170H144l22-170Z" fill="#1a2b4a"/>
             <path d="M184 372h32l8 128h-48l8-128Z" fill="#d4a24e" opacity="0.72"/>
           </svg>
-          <figcaption class="photo-placeholder-tag">Фото мастера · placeholder</figcaption>
+          <figcaption class="photo-placeholder-tag">Алексей, мастер</figcaption>
         </figure>
 
           <div class="master-info">
@@ -1089,6 +1506,42 @@
             </div>
             <blockquote class="master-quote">«Стригу так, чтобы держалась форма до следующего визита»</blockquote>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Мнения гостей</div>
+          <h2 id="reviews-title">Отзывы</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card-top" aria-hidden="true">
+              <span class="review-number">01</span>
+              <span class="review-line"></span>
+            </div>
+            <blockquote class="review-text">Записался через сайт за минуту. Пришёл — всё как обещали.</blockquote>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card-top" aria-hidden="true">
+              <span class="review-number">02</span>
+              <span class="review-line"></span>
+            </div>
+            <blockquote class="review-text">Мастер объяснил, что подойдёт, и сделал лучше, чем я ожидал.</blockquote>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card-top" aria-hidden="true">
+              <span class="review-number">03</span>
+              <span class="review-line"></span>
+            </div>
+            <blockquote class="review-text">Наконец-то барбершоп, где не надо звонить.</blockquote>
+          </article>
         </div>
       </div>
     </section>
@@ -1151,7 +1604,7 @@
               <span class="map-caption-mark" aria-hidden="true"></span>
               <div>
                 <strong>ул. Примерная, 10</strong>
-                <small>Placeholder для карты</small>
+                <small>Место для интерактивной карты</small>
               </div>
             </figcaption>
           </figure>
@@ -1183,19 +1636,25 @@
             <div class="field">
               <label for="service">Услуга</label>
               <select id="service" name="service">
-                <option value="стрижка">Стрижка</option>
-                <option value="борода">Борода</option>
-                <option value="комплекс">Комплекс</option>
+                <option value="стрижка">стрижка</option>
+                <option value="борода">борода</option>
+                <option value="комплекс">комплекс</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="preferred-time">Удобное время</label>
-              <input id="preferred-time" name="preferred-time" type="text" placeholder="Например, сегодня после 18:00">
+              <label for="time">Удобное время</label>
+              <input id="time" name="time" type="text" placeholder="Например, сегодня после 18:00">
             </div>
           </div>
 
-          <button class="btn btn-navy form-submit" type="submit">Записаться</button>
+          <label class="consent-check" for="consent">
+            <input type="checkbox" id="consent" name="consent" value="yes" required>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+
+          <button class="btn btn-navy form-submit" type="submit" disabled>Записаться</button>
+          <p class="consent-note">Нажимая «Записаться», вы соглашаетесь на обработку персональных данных</p>
           <p class="telegram-note">Или напишите в Telegram: <a href="https://t.me/britva_example" target="_blank" rel="noopener noreferrer">@britva_example</a></p>
           <div class="success-message" id="form-success" role="status" aria-live="polite" tabindex="-1" hidden>Спасибо! Мы свяжемся с вами</div>
         </form>
@@ -1215,13 +1674,57 @@
     </div>
   </footer>
 
+  <div class="chat-widget">
+    <section class="chat-window" id="chat-window" role="dialog" aria-labelledby="chat-title" tabindex="-1" hidden>
+      <div class="chat-header">
+        <h2 class="chat-title" id="chat-title">Чат «Бритвы»</h2>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Закрыть чат">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <p class="chat-intro" id="chat-intro">Выберите частый вопрос ниже или напишите свой</p>
+      </div>
+
+      <div class="chat-quick" aria-label="Частые вопросы">
+        <button class="chat-suggestion" type="button">Сколько стоит стрижка?</button>
+        <button class="chat-suggestion" type="button">Есть ли окно в субботу?</button>
+        <button class="chat-suggestion" type="button">Как записаться?</button>
+      </div>
+
+      <form class="chat-form" id="chat-form">
+        <label class="sr-only" for="chat-input">Ваш вопрос</label>
+        <input class="chat-input" id="chat-input" type="text" placeholder="Ваш вопрос…" autocomplete="off" required>
+        <button class="chat-send" id="chat-send" type="submit">Отправить</button>
+      </form>
+    </section>
+
+    <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Чат" aria-expanded="false" aria-controls="chat-window" title="Чат">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M4 5.5h16v11H9.5L5 20v-3.5H4v-11Z" stroke="#1a2b4a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M8 9.5h8M8 12.5h5" stroke="#1a2b4a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="sr-only">Чат</span>
+    </button>
+  </div>
+
   <script>
     (function () {
       var bookingLink = document.querySelector('.hero-cta');
       var bookingSection = document.getElementById('booking');
       var bookingForm = document.getElementById('booking-form');
+      var consentCheckbox = document.getElementById('consent');
+      var submitButton = bookingForm.querySelector('.form-submit');
       var successMessage = document.getElementById('form-success');
       var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function updateSubmitState() {
+        submitButton.disabled = !consentCheckbox.checked;
+      }
+
+      consentCheckbox.addEventListener('change', updateSubmitState);
+      updateSubmitState();
 
       bookingLink.addEventListener('click', function (event) {
         event.preventDefault();
@@ -1236,12 +1739,118 @@
 
       bookingForm.addEventListener('submit', function (event) {
         event.preventDefault();
+        updateSubmitState();
+        if (!consentCheckbox.checked) {
+          consentCheckbox.focus();
+          return;
+        }
         successMessage.hidden = false;
         successMessage.focus({ preventScroll: true });
         successMessage.scrollIntoView({
           behavior: reducedMotion.matches ? 'auto' : 'smooth',
           block: 'nearest'
         });
+      });
+
+      // Чат-бот с ответами-заглушками (без внешнего API).
+      var chatToggle = document.getElementById('chat-toggle');
+      var chatWindow = document.getElementById('chat-window');
+      var chatClose = document.getElementById('chat-close');
+      var chatMessages = document.getElementById('chat-messages');
+      var chatIntro = document.getElementById('chat-intro');
+      var chatForm = document.getElementById('chat-form');
+      var chatInput = document.getElementById('chat-input');
+      var chatSendButton = document.getElementById('chat-send');
+      var chatSuggestions = document.querySelectorAll('.chat-suggestion');
+
+      var botReplies = {
+        'сколько стоит стрижка?': 'Стрижка — 1500 ₽. Борода — 1000 ₽. Комплекс — 2200 ₽.',
+        'есть ли окно в субботу?': 'В субботу работаем с 10:00 до 21:00. Точное время лучше уточнить у администратора — напишите в Telegram @britva_example.',
+        'как записаться?': 'Оставьте заявку в форме на сайте или напишите в Telegram @britva_example. Мы свяжемся с вами.'
+      };
+      var fallbackReply = 'Не уверен, что понял. Напишите администратору в Telegram @britva_example.';
+
+      function openChat() {
+        chatWindow.hidden = false;
+        chatToggle.setAttribute('aria-expanded', 'true');
+        chatWindow.focus({ preventScroll: true });
+      }
+
+      function closeChat(returnFocus) {
+        chatWindow.hidden = true;
+        chatToggle.setAttribute('aria-expanded', 'false');
+        if (returnFocus) {
+          chatToggle.focus({ preventScroll: true });
+        }
+      }
+
+      function addChatMessage(text, isBot) {
+        var bubble = document.createElement('div');
+        bubble.className = isBot ? 'message bot chat-message bot-message' : 'message user chat-message user-message';
+        bubble.textContent = text;
+        chatMessages.appendChild(bubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function answerQuestion(rawQuestion) {
+        var question = String(rawQuestion || '').replace(/\s+/g, ' ').trim();
+        if (!question) {
+          return;
+        }
+        chatIntro.hidden = true;
+        addChatMessage(question, false);
+        var key = question.toLowerCase();
+        addChatMessage(Object.prototype.hasOwnProperty.call(botReplies, key) ? botReplies[key] : fallbackReply, true);
+      }
+
+      chatToggle.addEventListener('click', function () {
+        if (chatWindow.hidden) {
+          openChat();
+        } else {
+          closeChat(false);
+        }
+      });
+
+      chatClose.addEventListener('click', function () {
+        closeChat(true);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !chatWindow.hidden) {
+          closeChat(true);
+        }
+      });
+
+      for (var i = 0; i < chatSuggestions.length; i += 1) {
+        chatSuggestions[i].addEventListener('click', function (event) {
+          answerQuestion(event.currentTarget.textContent);
+        });
+      }
+
+      function sendCurrentQuestion() {
+        var question = chatInput.value.trim();
+        if (!question) {
+          return;
+        }
+        answerQuestion(question);
+        chatInput.value = '';
+      }
+
+      chatSendButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        sendCurrentQuestion();
+      });
+
+      chatInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          sendCurrentQuestion();
+        }
+      });
+
+      chatForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        sendCurrentQuestion();
       });
     })();
   </script>
